@@ -47,9 +47,9 @@
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
 ```text
-2026-11-30T13:10:44.497000+00:00 2026/11/30/[$LATEST]791df961d6e34515801a51dfb5e2aab8 Using model: us.amazon.nova-lite-v1:0
-2026-11-30T13:10:48.672000+00:00 2026/11/30/[$LATEST]791df961d6e34515801a51dfb5e2aab8 Bedrock response: {"output": {"message": {"content": [{"text": "もちろんです。テストであれば、どんな質問にも適当に返答しますね！\n\n例えば、あなたが「今日の天気はどうですか？」と尋ねたとします。適当に返答すると：\n\n「今日は晴れていて、気温は25度くらいです。風は少しありますが、過ごしやすい天気ですね。」\n\nどうでしょうか？これでテスト用の適当な返答ができました。他に何か質問があれば、どんどんどうぞ！"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 10, "outputTokens": 103, "totalTokens": 113, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
-2026-11-30T13:10:48.674000+00:00 2026/11/30/[$LATEST]791df961d6e34515801a51dfb5e2aab8 REPORT RequestId: dc408e49-df74-40e4-8694-9bbabdc1eb18    Duration: 6006.20 ms    Billed Duration: 6379 ms        Memory Size: 128 MB     Max Memory Used: 92 MB  Init Duration: 372.69 ms
+2026-12-06T01:04:04.310000+00:00 2026/12/06/[$LATEST]5c698684baba4bb89bc647421385bf37 Using model: us.amazon.nova-lite-v1:0
+2026-12-06T01:04:07.574000+00:00 2026/12/06/[$LATEST]5c698684baba4bb89bc647421385bf37 Bedrock response: {"output": {"message": {"content": [{"text": "申し訳ありませんが、私は最新の天気情報にアクセスする機能がありません。東京の今日の天気を確認するには、天気予報ウェブサイト、モバイルアプリ、または地元のニュースチャンネルをご覧いただくことをお勧めします。例えば、ウェザードットコム、Yahoo!天気、または日本の気象庁のウェブサイトが有用です。"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 10, "outputTokens": 84, "totalTokens": 94, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-06T01:04:07.576000+00:00 2026/12/06/[$LATEST]5c698684baba4bb89bc647421385bf37 REPORT RequestId: 8a112565-2fad-4d98-9fc3-a9c35cf212cd    Duration: 5009.53 ms    Billed Duration: 5352 ms        Memory Size: 128 MB     Max Memory Used: 92 MB  Init Duration: 341.67 ms
 ```
 
 - 気づき・疑問：本日実施した内容を踏まえて、最終課題にどのように連携させていくかについて今後考えていきたいです。
@@ -58,11 +58,21 @@
 
 <!-- 基礎・実装・発展1・発展2の順に進め、できたところまで書いて提出します。 -->
 
-- どこまで進んだか：基礎 / 実装 / 発展1 / 発展2
-- やったこと：
+- どこまで進んだか：基礎
+- やったこと：初回デプロイURL・認証・回答を確認
 - 基礎の記録（動作・公開範囲・構成・月額試算。実装・発展1・発展2 は下の欄に書きます）：
+| 記録すること | 書く内容 |
+|---|---|
+| 動作 | ログで確かめたこと（時刻：2026-12-06T01:04:04.310000+00:00-2026-12-06T01:04:07.574000+00:00、使ったモデル：us.amazon.nova-lite-v1:0、トークン数："inputTokens": 10, "outputTokens": 84, "totalTokens": 94、実行時間：Duration: 5009.53 ms, Billed Duration: 5352 ms, Init Duration: 341.67 ms） |
+| 公開範囲 | 画面の URL・API・サインアップを、誰が使えるか。：`allowed_emails` のアドレスに含まれる者であればだれでも利用可能 ログインしないと何ができないか：APIの呼び出しができない |
+| 構成 | 「演習で作るアプリ」の表の役割が、どのリソースにあたるか（`terraform state list` で一覧を表示できます）：S3、CloudFront、Lambda、API Gateway、Cognito |
+| 月額試算 | 推論の月額 = 質問数 1 ×（入力トークン数 10 × 入力単価 USD0.06 ＋ 出力トークン数 84 × 出力単価 USD0.24）= USD12.096 |
+
 - AI ツールを使った箇所と、自分で確かめた範囲：
+第7回資料及びproblem.mdを確認しつつ、AIを使用せずに自分で確認して確認しました
+
 - 気づき・疑問：
+操作になれるまでは、初回デプロイでも時間を要すると感じました
 
 ### 実装 の記録
 
@@ -106,6 +116,6 @@
 <!-- 宿題まで書き終え、もう AWS を使わないと決めたときに片付けて、この欄を書いて push します。
      期限を過ぎても発展を続ける場合は「後で行う」を選んで予定の時期を書き、片付けたらこの欄を書き直して push します。 -->
 
-- 片付けの状況：済 / 後で行う（予定の時期：　　）
+- 片付けの状況：済 
 - `terraform destroy` の最後の行：
 - state 用のバケットの削除（`delete-state-bucket.sh` の最後の行。バケット名に含まれるアカウント ID は伏せます）：
